@@ -3,12 +3,14 @@ package com.vicgun.integrationwatcher.entity;
 
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -33,6 +35,9 @@ public class Integration {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
+    
+    @OneToMany(mappedBy = "integration")
+    private List<Execution> executions;
 
     public Integration() {
     }
@@ -85,4 +90,13 @@ public class Integration {
         this.createdAt = createdAt;
     }
 
+	public List<Execution> getExecutions() {
+		return executions;
+	}
+
+	public void setExecutions(List<Execution> executions) {
+		this.executions = executions;
+	}
+
+    
 }
