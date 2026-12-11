@@ -10,5 +10,7 @@ import com.vicgun.integrationwatcher.entity.ExecutionStatus;
 public interface ExecutionRepository extends JpaRepository<Execution, Long> {
 
     List<Execution> findByStatus( ExecutionStatus status);
+    
+    long countByStatus(ExecutionStatus status);
 
 }
